@@ -46,14 +46,14 @@ Edit the ignore files under SiYuan's `data/.siyuan/` inside SiYuan's own plugin 
 ## Development
 
 ```bash
-npm ci              # install dependencies
-npm run typecheck   # type checking
-npm test            # unit tests, no SiYuan instance needed
-npm run build       # production build, writes dist/ and package.zip
-npm run verify:package # check what package.zip contains
-npm run dev         # watch build
-npm run render:icon    # assets/icon.svg → assets/icon.png
-npm run render:preview # assets/preview.html → assets/preview.png
+pnpm install --frozen-lockfile # install dependencies
+pnpm run typecheck   # type checking
+pnpm test            # unit tests, no SiYuan instance needed
+pnpm run build       # production build, writes dist/ and package.zip
+pnpm run verify:package # check what package.zip contains
+pnpm run dev         # watch build
+pnpm run render:icon    # assets/icon.svg → assets/icon.png
+pnpm run render:preview # assets/preview.html → assets/preview.png
 ```
 
 ## License

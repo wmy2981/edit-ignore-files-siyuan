@@ -46,14 +46,14 @@
 ## 开发
 
 ```bash
-npm ci              # 安装依赖
-npm run typecheck   # 类型检查
-npm test            # 单元测试（不依赖思源实例）
-npm run build       # 生产构建，输出 dist/ 与 package.zip
-npm run verify:package # 核对 package.zip 的内容
-npm run dev         # watch 构建
-npm run render:icon    # assets/icon.svg → assets/icon.png
-npm run render:preview # assets/preview.html → assets/preview.png
+pnpm install --frozen-lockfile # 安装依赖
+pnpm run typecheck   # 类型检查
+pnpm test            # 单元测试（不依赖思源实例）
+pnpm run build       # 生产构建，输出 dist/ 与 package.zip
+pnpm run verify:package # 核对 package.zip 的内容
+pnpm run dev         # watch 构建
+pnpm run render:icon    # assets/icon.svg → assets/icon.png
+pnpm run render:preview # assets/preview.html → assets/preview.png
 ```
 
 ## 许可证

@@ -5,17 +5,17 @@
 ## 命令
 
 ```bash
-npm ci             # 安装依赖（CI 使用 npm ci）
-npm run typecheck  # tsc --noEmit，只检查 src
-npm test           # 清空 test-dist/ → tsc -p tsconfig.test.json → node --test（输出到 test-dist/，已忽略）
-npm run build      # 生产构建，输出 dist/ 与 package.zip
-npm run verify:package # 核对 package.zip 的必需文件、扁平布局与图片体积
-npm run dev        # watch 构建，只写根目录 index.js/index.css/i18n/；验证时不要运行
-npm run render:icon    # assets/icon.svg → assets/icon.png
-npm run render:preview # assets/preview.html → assets/preview.png（需要 npx playwright install chromium）
+pnpm install --frozen-lockfile # 安装依赖（CI 使用 pnpm install --frozen-lockfile）
+pnpm run typecheck  # tsc --noEmit，只检查 src
+pnpm test           # 清空 test-dist/ → tsc -p tsconfig.test.json → node --test（输出到 test-dist/，已忽略）
+pnpm run build      # 生产构建，输出 dist/ 与 package.zip
+pnpm run verify:package # 核对 package.zip 的必需文件、扁平布局与图片体积
+pnpm run dev        # watch 构建，只写根目录 index.js/index.css/i18n/；验证时不要运行
+pnpm run render:icon    # assets/icon.svg → assets/icon.png
+pnpm run render:preview # assets/preview.html → assets/preview.png（需要 pnpm exec playwright install chromium）
 ```
 
-`npm test` 先清空 `test-dist/`，再用 `tsconfig.test.json` 把 `test/` 和被引用的 `src/` 模块编译成 CommonJS 到 `test-dist/`，最后用 Node 内置测试运行器跑 `test-dist/test/*.test.js`。测试只覆盖不依赖思源的纯逻辑（版本比较、门槛过滤、草稿、状态、语法检查、两套文件读写通道、文案键完整性、宿主窗口判定）；新增 `test/*.test.ts` 会被自动纳入，不用改脚本（`node --test` 的 glob 要 Node 21+，CI 与 `engines` 都锁在 24 以上）。
+`pnpm test` 先清空 `test-dist/`，再用 `tsconfig.test.json` 把 `test/` 和被引用的 `src/` 模块编译成 CommonJS 到 `test-dist/`，最后用 Node 内置测试运行器跑 `test-dist/test/*.test.js`。测试只覆盖不依赖思源的纯逻辑（版本比较、门槛过滤、草稿、状态、语法检查、两套文件读写通道、文案键完整性、宿主窗口判定）；新增 `test/*.test.ts` 会被自动纳入，不用改脚本（`node --test` 的 glob 要 Node 21+，CI 与 `engines` 都锁在 24 以上）。
 
 ## CI
 
@@ -93,7 +93,7 @@ npm run render:preview # assets/preview.html → assets/preview.png（需要 npx
 - `npm` 上 `siyuan` 类型包落后于宿主：`Setting.dialog` / `Setting.close` / `openInWindow` 都缺，`index.ts` 里做窄类型补充；不再需要 `containerClassName` / `beforeClose`。
 - 编辑器高度依赖宿主把高度传下来：`.b3-dialog__content` 高度不确定时（旧宿主或换了布局），编辑器退到 `min-height` 的兜底值而不是撑满，功能不受影响；移动端键盘弹出后抽屉不会变矮，编辑区可能压在键盘后面，靠宿主的 `scrollInputIntoView` 把光标滚进可视区。
 - 宿主的条目行 `.b3-label` 有 `padding: 16px 24px`，叠加内容区的 16px 后留白是重构前的两倍（移动端尤其明显），所以 `index.scss` 用 `:has()` 只处理**包含本插件控件的那一行**：清零它的 `padding`，并把它与 `.fn__block` 变成撑满内容区的纵向 flex 容器（顺带把高度传给编辑器）。用 `:has()` 而不是给 `.eds` 加负外边距：负外边距会让块比滚动容器更宽，左移右不齐。不支持 `:has()` 的旧宿主会退回宿主的 24px，只是略宽。
-- `assets/preview.html` 与 `assets/preview.png` 仍是旧版自建对话框的还原，与现在由宿主承载的设置面板不一致（这次改动先撤回了预览图，待重画）。重画时按 `src/editorPanel.ts` 的 DOM 与宿主 Setting 的条目行来，再跑 `npm run render:preview`。
+- `assets/preview.html` 与 `assets/preview.png` 仍是旧版自建对话框的还原，与现在由宿主承载的设置面板不一致（这次改动先撤回了预览图，待重画）。重画时按 `src/editorPanel.ts` 的 DOM 与宿主 Setting 的条目行来，再跑 `pnpm run render:preview`。
 
 ## 构建产物
 
